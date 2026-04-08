@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# Swiss Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Magic: The Gathering tournament manager that handles Swiss-format pairings with official MTG tiebreakers (match win %, game win %, opponent match win %, opponent game win %).
 
-Currently, two official plugins are available:
+## Instructions for Build and Use
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Steps to build and/or run the software:
 
-## React Compiler
+1. Install dependencies: `npm install`
+2. Start the dev server: `npm run dev`
+3. Open the local URL shown in the terminal (typically `http://localhost:5173`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Instructions for using the software:
 
-## Expanding the ESLint configuration
+1. Click **Create Tournament**, enter a name, number of rounds, pods, and time limit
+2. Add players, assign them to draft pods, then start the tournament
+3. Record match results each round; standings update automatically
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Development Environment
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+To recreate the development environment, you need the following software and/or libraries with the specified versions:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+* Node.js 18+
+* React 18 with TypeScript
+* Vite (build tool)
+* Tailwind CSS (styling)
+* Zustand (state management)
+* React Router v6
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Useful Websites to Learn More
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+I found these websites useful in developing this software:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+* [MTG Tournament Rules – Tiebreaker Procedures](https://magic.wizards.com/en/rules)
+* [Zustand State Management Docs](https://zustand-demo.pmnd.rs/)
+* [Vite Documentation](https://vitejs.dev/)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Future Work
+
+The following items I plan to fix, improve, and/or add to this project in the future:
+
+* [ ] Export standings/pairings to printable format
+* [ ] Support for top-8 single-elimination bracket after Swiss rounds
+* [ ] Persistent storage across browser sessions (currently resets on refresh)
